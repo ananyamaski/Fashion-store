@@ -28,9 +28,15 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 DEBUG = False
 
 ALLOWED_HOSTS = [
+    '.vercel.app',
     'fashion-store-u3xn.onrender.com',
     'localhost',
     '127.0.0.1',
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.vercel.app',
+    'https://fashion-store-u3xn.onrender.com',
 ]
 
 
@@ -85,7 +91,8 @@ WSGI_APPLICATION = 'config.wsgi.application'
 if os.getenv("DATABASE_URL"):
     DATABASES = {
         "default": dj_database_url.config(
-            conn_max_age=600
+            conn_max_age=0,
+            ssl_require=True,
         )
     }
 else:
@@ -134,13 +141,15 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STATICFILES_DIRS = [
     BASE_DIR / 'store' / 'static',
 ]
+
+WHITENOISE_USE_FINDERS = True
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
