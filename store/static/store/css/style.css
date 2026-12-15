@@ -19,12 +19,45 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
 body {
     background-color: var(--light-cream);
     color: var(--text-dark);
     font-family: "Inter", sans-serif;
     margin: 0;
     padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.product-card,
+.category-card,
+.trend-card {
+    contain: layout style;
+}
+
+.product-card img,
+.category-card img,
+.trend-image img {
+    backface-visibility: hidden;
+    will-change: transform;
 }
 
 a {
